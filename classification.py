@@ -1,6 +1,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
+from clean_article import clean_text
 from pymongo import MongoClient, UpdateOne
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.naive_bayes import MultinomialNB
@@ -119,8 +120,7 @@ plt.ylabel("Accuracy (%)")
 plt.ylim(0, 100)
 plt.tight_layout()
 plt.savefig("accuracy_comparison.png")
-plt.show()
-
+plt.close()
 # Confusion matrix
 ConfusionMatrixDisplay.from_predictions(
     y_test,
@@ -133,6 +133,23 @@ ConfusionMatrixDisplay.from_predictions(
 plt.title("Confusion Matrix - " + best_model)
 plt.tight_layout()
 plt.savefig("confusion_matrix.png")
-plt.show()
+plt.close()
+
+# Test custom articles
+while True:
+    print("\n--- Article Classification ---")
+    print("Model Used:", best_model)
+
+    title = input("Enter the article's title: ")
+
+    description = input("Enter the article's description: ")
+
+    article = clean_text(title + " " + description)
+    article_vector = vectorizer.transform([article])
+
+    prediction = models[best_model].predict(article_vector)[0]
+
+    print("Predicted Category:", categories[int(prediction)])
+    break
 
 client.close()

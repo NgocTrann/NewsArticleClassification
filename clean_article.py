@@ -2,9 +2,6 @@ import re
 import html
 from pymongo import MongoClient, UpdateOne
 
-client = MongoClient("mongodb://localhost:27017/")
-db = client["NewsClassification"]
-
 # Text cleaning function
 def clean_text(text):
     text = html.unescape(str(text))
@@ -45,7 +42,11 @@ def preprocess(collection):
           collection.count_documents({"Cleaned_Text": {"$exists": True}}))
 
 # Process 
-preprocess(db["TrainingArticles"])
-preprocess(db["TestingArticles"])
+if __name__ == "__main__":
+    client = MongoClient("mongodb://localhost:27017/")
+    db = client["NewsClassification"]
 
-client.close()
+    preprocess(db["TrainingArticles"])
+    preprocess(db["TestingArticles"])
+
+    client.close()
