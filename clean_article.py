@@ -2,7 +2,6 @@ import re
 import html
 from pymongo import MongoClient, UpdateOne
 
-# Connect to MongoDB
 client = MongoClient("mongodb://localhost:27017/")
 db = client["NewsClassification"]
 
@@ -23,8 +22,6 @@ def preprocess(collection):
 
         # Combine title and description
         text = article["Title"] + " " + article["Description"]
-
-        # Clean the text
         cleaned = clean_text(text)
 
         # Prepare database update
@@ -35,7 +32,6 @@ def preprocess(collection):
             )
         )
 
-        # Update in batches
         if len(updates) >= 1000:
             collection.bulk_write(updates)
             updates = []
@@ -48,7 +44,7 @@ def preprocess(collection):
     print("Amount of cleaned articles:",
           collection.count_documents({"Cleaned_Text": {"$exists": True}}))
 
-# Process both datasets
+# Process 
 preprocess(db["TrainingArticles"])
 preprocess(db["TestingArticles"])
 

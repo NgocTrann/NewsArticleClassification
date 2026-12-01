@@ -8,11 +8,10 @@ from sklearn.tree import DecisionTreeClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, ConfusionMatrixDisplay
 
-# Connect to MongoDB
 client = MongoClient("mongodb://localhost:27017/")
 db = client["NewsClassification"]
 
-# Retrieve articles from MongoDB
+# Retrieve articles 
 train = pd.DataFrame(list(db["TrainingArticles"].find()))
 test = pd.DataFrame(list(db["TestingArticles"].find()))
 
@@ -24,14 +23,13 @@ train = train.drop_duplicates(subset=["Cleaned_Text"])
 print("Training articles after cleaning:", len(train))
 print("Testing articles:", len(test))
 
-# Separate features and labels
 X_train = train["Cleaned_Text"]
 y_train = train["Class_ID"]
 
 X_test = test["Cleaned_Text"].fillna("")
 y_test = test["Class_ID"]
 
-# TF-IDF feature extraction
+# TF-IDF
 vectorizer = TfidfVectorizer(
     stop_words="english",
     max_features=10000

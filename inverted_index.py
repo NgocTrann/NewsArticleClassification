@@ -13,14 +13,12 @@ testing.create_index([("Cleaned_Text", TEXT)])
 
 print("Inverted indexes successfully created!")
 
-# Test keyword search
 keyword = "Science"
 
 results = training.find(
     {"$text": {"$search": keyword}}
 ).limit(5)
 
-# Display search results
 print("\n Find article with the keyword:", keyword)
 
 for article in results:
@@ -28,7 +26,7 @@ for article in results:
     print("Category:", article["Category"])
     print()
 
-# Display total matching articles
+# Display total 
 count = training.count_documents(
     {"$text": {"$search": keyword}}
 )
